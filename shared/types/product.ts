@@ -58,6 +58,8 @@ export interface Product {
   salesBadge?: 'bestseller' | 'popular' | null
   averageRating?: number
   reviewsCount?: number
+  /** Listado: frases cortas destacadas que se muestran deslizables al pie de la foto en la tarjeta. */
+  highlights?: string[]
 }
 
 export interface CartItem {

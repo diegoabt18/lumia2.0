@@ -72,10 +72,10 @@
         </div>
 
         <span
-          v-if="salesTag"
+          v-if="newTag"
           class="rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-lumia-ink shadow-sm"
         >
-          {{ salesTag }}
+          {{ newTag }}
         </span>
       </div>
 
@@ -138,22 +138,49 @@
     </div>
 
     <div class="flex flex-1 flex-col gap-2 px-3 pb-3 pt-2.5 md:px-4 md:pb-4 md:pt-3">
+      <!-- Destacados deslizables (campo highlights): justo al pie de la foto -->
+      <div
+        v-if="cardHighlights.length"
+        class="-mt-0.5 flex gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        <span
+          v-for="(h, i) in cardHighlights"
+          :key="i"
+          class="flex-none whitespace-nowrap rounded-full border border-lumia-ink/10 bg-lumia-cream/70 px-2 py-0.5 text-[10px] font-medium text-lumia-ink/70"
+        >
+          {{ h }}
+        </span>
+      </div>
+
       <NuxtLink :to="`/products/${product.slug}`" class="min-w-0">
         <h3 class="line-clamp-2 text-[16px] font-semibold leading-snug tracking-tight text-lumia-ink transition-colors hover:text-lumia-gold md:text-lg">
           {{ product.name }}
         </h3>
       </NuxtLink>
 
-      <div v-if="showRatings && hasReviews && displayRating != null" class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-        <div class="flex items-center gap-px" role="img" :aria-label="`Calificación ${displayRating.toFixed(1)} de 5`">
-          <template v-for="n in 5" :key="n">
-            <IconStarFilled v-if="n <= Math.round(displayRating)" class="h-3 w-3 text-lumia-gold" aria-hidden="true" />
-            <IconStar v-else class="h-3 w-3 text-lumia-ink/20" aria-hidden="true" />
-          </template>
-        </div>
-        <span class="text-[11px] font-semibold tabular-nums text-lumia-ink/70">{{ displayRating.toFixed(1) }}</span>
-        <span class="text-[11px] tabular-nums text-lumia-ink/50">
-          ({{ reviewCount }} {{ reviewCount === 1 ? 'reseña' : 'reseñas' }})
+      <div
+        v-if="(showRatings && hasReviews && displayRating != null) || salesLabel"
+        class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5"
+      >
+        <template v-if="showRatings && hasReviews && displayRating != null">
+          <div class="flex items-center gap-px" role="img" :aria-label="`Calificación ${displayRating.toFixed(1)} de 5`">
+            <template v-for="n in 5" :key="n">
+              <IconStarFilled v-if="n <= Math.round(displayRating)" class="h-3 w-3 text-lumia-gold" aria-hidden="true" />
+              <IconStar v-else class="h-3 w-3 text-lumia-ink/20" aria-hidden="true" />
+            </template>
+          </div>
+          <span class="text-[11px] font-semibold tabular-nums text-lumia-ink/70">{{ displayRating.toFixed(1) }}</span>
+          <span class="text-[11px] tabular-nums text-lumia-ink/50">
+            ({{ reviewCount }} {{ reviewCount === 1 ? 'reseña' : 'reseñas' }})
+          </span>
+        </template>
+        <span
+          v-if="salesLabel && showRatings && hasReviews && displayRating != null"
+          class="h-[3px] w-[3px] rounded-full bg-lumia-ink/20"
+          aria-hidden="true"
+        />
+        <span v-if="salesLabel" class="inline-flex items-center gap-0.5 text-[11px] font-semibold text-lumia-gold/90">
+          <IconFlame class="h-3 w-3" stroke-width="2" aria-hidden="true" />{{ salesLabel }}
         </span>
       </div>
 
@@ -161,10 +188,11 @@
       <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
         <span v-if="hasMultipleVariants" class="text-[10px] font-medium uppercase tracking-wider text-lumia-ink/50">Desde</span>
         <span
-          class="text-xl font-semibold tabular-nums leading-none md:text-[22px]"
+          class="inline-flex items-baseline leading-none"
           :class="promoPct != null ? 'text-emerald-700' : 'text-lumia-ink'"
         >
-          {{ displayPrice }}
+          <span v-if="priceParts.sym" class="self-start text-[13px] font-medium opacity-70 md:text-sm">{{ priceParts.sym }}</span>
+          <span class="ml-0.5 text-xl font-semibold tabular-nums md:text-[22px]">{{ priceParts.num }}</span>
         </span>
         <!-- Chip de descuento con el ojito dentro: revela 2 s la info de la etiqueta; mientras, gira como cuenta regresiva -->
         <span
@@ -209,6 +237,7 @@
 import {
   IconChevronRight,
   IconEye,
+  IconFlame,
   IconLoader2,
   IconPlus,
   IconStar,
@@ -351,12 +380,23 @@ const isNewProduct = computed(() => {
   return !Number.isNaN(t) && Date.now() - t < 28 * 86400000
 })
 
-const salesTag = computed(() => {
+/** Etiqueta "Nuevo" sobre la foto (las ventas van junto al rating). */
+const newTag = computed(() => (isNewProduct.value ? 'Nuevo' : ''))
+
+/** Prueba social reutilizando el badge de ventas que ya calcula la API. */
+const salesLabel = computed(() => {
   const badge = props.salesBadge ?? props.product.salesBadge
   if (badge === 'bestseller') return 'Top ventas'
   if (badge === 'popular') return 'Tendencia'
-  if (isNewProduct.value) return 'Nuevo'
   return ''
+})
+
+/** Destacados del listado (campo highlights). */
+const cardHighlights = computed(() => {
+  const list = props.product.highlights
+  return Array.isArray(list)
+    ? list.filter((x) => typeof x === 'string' && x.trim()).slice(0, 6)
+    : []
 })
 
 const promoPct = computed(() => selectedVariant.value?.promotionPercentOff ?? null)
@@ -379,6 +419,13 @@ const displayPrice = computed(() => {
   if (sale != null) return formatPrice(sale, v?.currency)
   if (props.product.fromPrice != null) return formatPrice(props.product.fromPrice)
   return formatPrice(0)
+})
+
+/** Precio partido: símbolo de moneda pequeño + número grande (estilo B). */
+const priceParts = computed(() => {
+  const s = String(displayPrice.value ?? '')
+  const lead = s.match(/^\D+/)?.[0] ?? ''
+  return { sym: lead.trim(), num: s.slice(lead.length).trim() }
 })
 
 const compareLine = computed(() => {
