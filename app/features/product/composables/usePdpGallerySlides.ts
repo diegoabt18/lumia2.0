@@ -20,6 +20,16 @@ export function usePdpGallerySlides(
   catalogImagePath: ComputedRef<string>
 ) {
   const { resolveProductImageSrc, getGalleryImageUrl, PRODUCT_IMAGE_SIZE_MAIN } = useProductImages()
+  const imageManifest = useImageManifest()
+
+  function buildGallerySlide(index: number): PdpGallerySlide {
+    return {
+      id: `gallery-${index}`,
+      src: getGalleryImageUrl(slug.value, index, 'large'),
+      thumb: getGalleryImageUrl(slug.value, index, 'medium'),
+      alt: `Imagen ${index}`,
+    }
+  }
 
   function mainSlide(): PdpGallerySlide {
     const s = slug.value
@@ -43,6 +53,19 @@ export function usePdpGallerySlides(
     if (!import.meta.client) return
     probing.value = true
     try {
+      // Vía rápida: si el manifiesto está activo y cubre este producto, construimos la galería
+      // directamente (0 sondeos). Si no, se cae al sondeo de imágenes (comportamiento previo).
+      if (imageManifest.enabled.value) {
+        await imageManifest.ensureLoaded()
+        const count = imageManifest.galleryCount(slug.value)
+        if (count !== null) {
+          const list: PdpGallerySlide[] = [mainSlide()]
+          for (let i = 1; i <= count; i++) list.push(buildGallerySlide(i))
+          slides.value = list
+          return
+        }
+      }
+
       const baseList: PdpGallerySlide[] = [mainSlide()]
       const checks: Promise<{ index: number; ok: boolean }>[] = []
       for (let i = 1; i <= MAX_GALLERY_INDEX; i++) {
@@ -52,14 +75,7 @@ export function usePdpGallerySlides(
       const results = await Promise.all(checks)
       for (const { index, ok } of results.sort((a, b) => a.index - b.index)) {
         if (!ok) continue
-        const src = getGalleryImageUrl(slug.value, index, 'large')
-        const thumb = getGalleryImageUrl(slug.value, index, 'medium')
-        baseList.push({
-          id: `gallery-${index}`,
-          src,
-          thumb,
-          alt: `Imagen ${index}`,
-        })
+        baseList.push(buildGallerySlide(index))
       }
       slides.value = baseList
     } finally {

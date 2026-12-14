@@ -93,7 +93,9 @@ export async function proxyToLumiaApi(event: H3Event, apiPath?: string) {
 
   let body: BodyInit | undefined
   if (!['GET', 'HEAD'].includes(method)) {
-    body = (await readRawBody(event, false)) ?? undefined
+    // readRawBody(event, false) devuelve un Buffer (Uint8Array), válido como BodyInit en runtime;
+    // los tipos de Workers no incluyen Buffer de Node, de ahí el cast.
+    body = ((await readRawBody(event, false)) as BodyInit | undefined) ?? undefined
   }
 
   const response = await fetch(url, { method, headers, body, redirect: 'manual' })

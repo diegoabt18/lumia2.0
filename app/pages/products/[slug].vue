@@ -57,11 +57,12 @@
 
             <div v-if="selectedVariant" class="mt-6 space-y-4">
               <div class="flex flex-wrap items-baseline gap-4">
-                <span class="font-display text-3xl text-lumia-ink">{{ formatPrice(displaySalePrice, selectedVariant.currency) }}</span>
-                <span
-                  v-if="priceWasHigher"
-                  class="font-display text-xl text-lumia-ink/35 line-through"
-                >{{ formatPrice(displayOriginalPrice, selectedVariant.currency) }}</span>
+                <span class="font-display text-3xl text-lumia-ink">{{
+                  formatPrice(displaySalePrice, selectedVariant.currency)
+                }}</span>
+                <span v-if="priceWasHigher" class="font-display text-xl text-lumia-ink/35 line-through">{{
+                  formatPrice(displayOriginalPrice, selectedVariant.currency)
+                }}</span>
                 <span
                   v-if="selectedVariant.promotionPercentOff"
                   class="rounded-full bg-lumia-gold/25 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-lumia-ink"
@@ -74,7 +75,9 @@
                 :made-to-order="variantStockStatus === 'made_to_order'"
               />
               <div v-if="variantStockStatus === 'made_to_order'" class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700"
+                >
                   <span class="h-1.5 w-1.5 rounded-full bg-amber-500" />
                   Fabricación bajo pedido
                 </span>
@@ -83,7 +86,8 @@
                 v-if="variantStockStatus === 'made_to_order'"
                 class="text-xs leading-relaxed text-lumia-ink/55"
               >
-                Este producto se prepara especialmente para tu pedido. Los tiempos de entrega pueden ser mayores.
+                Este producto se prepara especialmente para tu pedido. Los tiempos de entrega pueden ser
+                mayores.
               </p>
             </div>
             <p v-else-if="product.fromPrice != null" class="mt-6 font-display text-3xl text-lumia-ink">
@@ -97,9 +101,13 @@
             <!-- Opciones a partir del mapa `options` de las variantes (Tamaño, Aroma, Color…). -->
             <div v-if="!visibleOptionAxes.length && derivedAxes.length" class="mt-10 space-y-6">
               <fieldset v-for="axis in derivedAxes" :key="axis.name">
-                <legend class="mb-3 flex flex-wrap items-baseline gap-x-2 text-xs font-semibold uppercase tracking-[0.2em] text-lumia-ink/45">
+                <legend
+                  class="mb-3 flex flex-wrap items-baseline gap-x-2 text-xs font-semibold uppercase tracking-[0.2em] text-lumia-ink/45"
+                >
                   {{ axis.name }}
-                  <span class="text-sm font-medium normal-case tracking-normal text-lumia-ink">{{ selectedOptions[axis.name] }}</span>
+                  <span class="text-sm font-medium normal-case tracking-normal text-lumia-ink">{{
+                    selectedOptions[axis.name]
+                  }}</span>
                 </legend>
                 <div class="flex flex-wrap gap-2">
                   <button
@@ -111,16 +119,28 @@
                     :aria-pressed="selectedOptions[axis.name] === value"
                     @click="chooseOption(axis.name, value)"
                   >
-                    <span :class="optionState(axis.name, value) === 'sold_out' ? 'line-through decoration-lumia-ink/40' : ''">{{ value }}</span>
+                    <span
+                      :class="
+                        optionState(axis.name, value) === 'sold_out'
+                          ? 'line-through decoration-lumia-ink/40'
+                          : ''
+                      "
+                      >{{ value }}</span
+                    >
                     <span v-if="optionState(axis.name, value) === 'sold_out'" class="sr-only">(agotado)</span>
-                    <span v-else-if="optionState(axis.name, value) === 'unavailable'" class="sr-only">(no disponible con la selección actual)</span>
+                    <span v-else-if="optionState(axis.name, value) === 'unavailable'" class="sr-only"
+                      >(no disponible con la selección actual)</span
+                    >
                   </button>
                 </div>
               </fieldset>
             </div>
 
             <div v-else-if="product.variants?.length && !visibleOptionAxes.length" class="mt-10 space-y-3">
-              <label class="text-xs font-semibold uppercase tracking-[0.2em] text-lumia-ink/45" for="pdp-variant">
+              <label
+                class="text-xs font-semibold uppercase tracking-[0.2em] text-lumia-ink/45"
+                for="pdp-variant"
+              >
                 Variante
               </label>
               <select
@@ -175,7 +195,11 @@
 
             <div class="mt-10 flex flex-wrap items-center gap-4">
               <span class="text-xs font-semibold uppercase tracking-[0.2em] text-lumia-ink/45">Cantidad</span>
-              <PdpQuantityStepper v-model="quantity" :max="maxQty" :disabled="!selectedVariant || maxQty < 1" />
+              <PdpQuantityStepper
+                v-model="quantity"
+                :max="maxQty"
+                :disabled="!selectedVariant || maxQty < 1"
+              />
             </div>
 
             <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -215,7 +239,9 @@
         />
 
         <section v-if="related.length" class="mt-20">
-          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-lumia-ink/45">También te puede gustar</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-lumia-ink/45">
+            También te puede gustar
+          </p>
           <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <ProductCardPremium v-for="p in related" :key="p.slug" :product="p" />
           </div>
@@ -257,7 +283,10 @@
       <p v-if="productError" class="mt-2 text-sm text-lumia-ink/45">
         {{ productErrorMessage }}
       </p>
-      <NuxtLink to="/products" class="mt-4 inline-block text-sm font-medium text-lumia-gold underline-offset-4 hover:underline">
+      <NuxtLink
+        to="/products"
+        class="mt-4 inline-block text-sm font-medium text-lumia-gold underline-offset-4 hover:underline"
+      >
         Volver al catálogo
       </NuxtLink>
     </div>
@@ -266,21 +295,31 @@
 
 <script setup lang="ts">
 import type { Product, ProductOptionAxisDTO, ProductVariant } from '#shared/types/product'
+import { serializeJsonLd } from '#shared/seo/json-ld'
 import { formatVariantLabel } from '#shared/variant-label'
-import { buildOptionAxes, findVariant, resolveVariantForChoice, variantOptions } from '#shared/variant-options'
+import {
+  buildOptionAxes,
+  findVariant,
+  resolveVariantForChoice,
+  variantOptions,
+} from '#shared/variant-options'
 import { useMediaQuery, useWindowScroll } from '@vueuse/core'
 
 const route = useRoute()
 const slugParam = computed(() => String(route.params.slug ?? ''))
 
-const { data: detailData, pending: productPending, error: productError } = useAsyncData(
+const {
+  data: detailData,
+  pending: productPending,
+  error: productError,
+} = useAsyncData(
   () => `product-detail-${slugParam.value}`,
   async () => {
     const { fetchProductBySlug } = useCatalog()
     const { product } = await fetchProductBySlug(slugParam.value)
     return { product }
   },
-  { watch: [slugParam], default: () => ({ product: null as Product | null }) }
+  { watch: [slugParam], default: () => ({ product: null as Product | null }) },
 )
 
 const { fetchProducts } = useCatalog()
@@ -288,13 +327,23 @@ const { fetchProducts } = useCatalog()
 const { data: relatedData } = useAsyncData(
   () => `pdp-related-${slugParam.value}`,
   () => fetchProducts({ limit: 4, page: 1 }),
-  { lazy: true, default: () => ({ products: [] as Product[], pagination: { page: 1, limit: 4, total: 0, totalPages: 1 } }) }
+  {
+    lazy: true,
+    default: () => ({
+      products: [] as Product[],
+      pagination: { page: 1, limit: 4, total: 0, totalPages: 1 },
+    }),
+  },
 )
 
 const product = computed(() => detailData.value?.product ?? null)
 
 const productErrorMessage = computed(() => {
-  const e = productError.value as { data?: { message?: string }; message?: string; statusCode?: number } | null
+  const e = productError.value as {
+    data?: { message?: string }
+    message?: string
+    statusCode?: number
+  } | null
   if (!e) return ''
   if (e.statusCode === 503) {
     return 'La API no respondió. Verifica que el servidor esté activo y NUXT_API_BASE_URL sea correcta.'
@@ -320,9 +369,11 @@ const selectedVariant = computed<ProductVariant | null>(() => {
 })
 
 const displaySalePrice = computed(() => selectedVariant.value?.salePrice ?? selectedVariant.value?.price ?? 0)
-const displayOriginalPrice = computed(() => selectedVariant.value?.compareAtPrice ?? selectedVariant.value?.price ?? 0)
+const displayOriginalPrice = computed(
+  () => selectedVariant.value?.compareAtPrice ?? selectedVariant.value?.price ?? 0,
+)
 const priceWasHigher = computed(
-  () => displayOriginalPrice.value > displaySalePrice.value && displaySalePrice.value > 0
+  () => displayOriginalPrice.value > displaySalePrice.value && displaySalePrice.value > 0,
 )
 
 const reviewsCountLabel = computed(() => {
@@ -356,12 +407,15 @@ const variantStockStatus = computed(() => stockStatusOf(selectedVariant.value))
 // ---------- Opciones derivadas del mapa `options` (ver shared/variant-options.ts) ----------
 const derivedAxes = computed(() => buildOptionAxes(product.value?.variants ?? []))
 const selectedOptions = computed<Record<string, string>>(() =>
-  selectedVariant.value ? variantOptions(selectedVariant.value) : {}
+  selectedVariant.value ? variantOptions(selectedVariant.value) : {},
 )
 
 /** 'available' · 'sold_out' (la combinación existe sin stock) · 'unavailable' (no existe con lo elegido en los otros ejes). */
 function optionState(axis: string, value: string): 'available' | 'sold_out' | 'unavailable' {
-  const match = findVariant(product.value?.variants ?? [], derivedAxes.value, { ...selectedOptions.value, [axis]: value })
+  const match = findVariant(product.value?.variants ?? [], derivedAxes.value, {
+    ...selectedOptions.value,
+    [axis]: value,
+  })
   if (!match) return 'unavailable'
   return stockStatusOf(match) === 'out_of_stock' ? 'sold_out' : 'available'
 }
@@ -371,12 +425,19 @@ function optionButtonClass(axis: string, value: string) {
   if (optionState(axis, value) === 'unavailable') {
     return 'border-dashed border-lumia-ink/15 bg-white text-lumia-ink/40 hover:border-lumia-ink/30 hover:text-lumia-ink/70'
   }
-  if (optionState(axis, value) === 'sold_out') return 'border-lumia-ink/10 bg-lumia-cream/40 text-lumia-ink/45 hover:border-lumia-ink/25'
+  if (optionState(axis, value) === 'sold_out')
+    return 'border-lumia-ink/10 bg-lumia-cream/40 text-lumia-ink/45 hover:border-lumia-ink/25'
   return 'border-lumia-ink/15 bg-white text-lumia-ink/70 hover:border-lumia-ink/30 hover:text-lumia-ink'
 }
 
 function chooseOption(axis: string, value: string) {
-  const next = resolveVariantForChoice(product.value?.variants ?? [], derivedAxes.value, selectedVariant.value, axis, value)
+  const next = resolveVariantForChoice(
+    product.value?.variants ?? [],
+    derivedAxes.value,
+    selectedVariant.value,
+    axis,
+    value,
+  )
   if (next) selectedSku.value = next.sku
 }
 
@@ -464,7 +525,7 @@ watch(
       }
     }
   },
-  { immediate: true }
+  { immediate: true },
 )
 
 const quantity = ref(1)
@@ -484,7 +545,7 @@ const { slides: gallerySlides, probing: galleryProbing } = usePdpGallerySlides(s
 const stickyVisible = computed(() => Boolean(product.value && isMobileLayout.value && scrollY.value > 200))
 const stickyThumbSrc = computed(() => gallerySlides.value[0]?.thumb ?? editorialFallbackSrc.value)
 const editorialFallbackSrc = computed(() =>
-  product.value?.slug ? resolveProductImageSrc(product.value.slug, catalogImagePath.value, 'medium') : ''
+  product.value?.slug ? resolveProductImageSrc(product.value.slug, catalogImagePath.value, 'medium') : '',
 )
 
 const stickyPriceLabel = computed(() => {
@@ -506,7 +567,7 @@ watch(
   () => selectedVariant.value?.sku,
   () => {
     quantity.value = 1
-  }
+  },
 )
 
 watch(maxQty, (m) => {
@@ -524,7 +585,7 @@ watch(
       selectedSku.value = variants[0]?.sku ?? ''
     }
   },
-  { immediate: true }
+  { immediate: true },
 )
 
 /** "200 g · Lavanda — $35.000" (o el SKU si la variante no tiene opciones). */
@@ -601,7 +662,7 @@ useHead(() => {
   const img = editorialFallbackSrc.value
   const canonical = `${origin}/products/${encodeURIComponent(p.slug)}`
   const variant = selectedVariant.value
-  const inStock = (variant?.available != null ? variant.available : variant?.stock ?? 0) > 0
+  const inStock = (variant?.available != null ? variant.available : (variant?.stock ?? 0)) > 0
 
   const jsonLd: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -641,7 +702,7 @@ useHead(() => {
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
     link: [{ rel: 'canonical', href: canonical }],
-    script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(jsonLd) }],
+    script: [{ type: 'application/ld+json', innerHTML: serializeJsonLd(jsonLd) }],
   }
 })
 </script>

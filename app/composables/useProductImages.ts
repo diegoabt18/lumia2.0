@@ -1,5 +1,8 @@
-import type { GalleryLayoutMode, ProductImageFormat } from '#shared/product-images/types'
-import type { ProductImageVariantKey } from '#shared/product-images/types'
+import type {
+  GalleryLayoutMode,
+  ProductImageFormat,
+  ProductImageVariantKey,
+} from '#shared/product-images/types'
 import {
   buildGalleryVariantUrl,
   buildProductVariantUrl,
@@ -26,8 +29,7 @@ export const PRODUCT_IMAGE_SIZES: ProductImageSize[] = [
 export function useProductImages() {
   const { productImagesCdnBase: base } = useImageCdn()
   const config = useRuntimeConfig()
-  const galleryLayout =
-    (config.public.productImageGalleryLayout as GalleryLayoutMode | undefined) ?? 'flat'
+  const galleryLayout = (config.public.productImageGalleryLayout as GalleryLayoutMode | undefined) ?? 'flat'
 
   function getProductImageUrl(slug: string, size: ProductImageSize = 'small', format?: ProductImageFormat) {
     return buildProductVariantUrl(slug, size, { baseUrl: base, format: format ?? 'avif' })
@@ -45,7 +47,7 @@ export function useProductImages() {
     slug: string,
     galleryIndex: number,
     size: ProductImageSize = 'medium',
-    format?: ProductImageFormat
+    format?: ProductImageFormat,
   ) {
     return buildGalleryVariantUrl(slug, galleryIndex, size, {
       baseUrl: base,

@@ -11,7 +11,9 @@ const buckets = new Map<string, { count: number; resetAt: number }>()
 
 /** Límite en memoria por instancia Worker; suficiente para abuso casual. */
 export function checkRateLimit(event: H3Event, route: string, options: RateLimitOptions): void {
-  const ip = getRequestIP(event, { xForwardedFor: true }) || 'unknown'
+  // `cf-connecting-ip` la fija Cloudflare y NO es falsificable por el cliente; a diferencia de
+  // `x-forwarded-for`, que el cliente puede enviar a voluntad (permitiría evadir el límite).
+  const ip = getHeader(event, 'cf-connecting-ip')?.trim() || getRequestIP(event) || 'unknown'
   const suffix = options.keySuffix?.trim() || ''
   const key = suffix ? `${route}:${suffix}:${ip}` : `${route}:${ip}`
   const now = Date.now()

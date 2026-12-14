@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      # `npm ci` ejecuta `postinstall` (nuxt prepare). Si esbuild/workerd requieren aprobar
+      # sus install-scripts (campo allowScripts), ajústalo aquí según el gestor de paquetes.
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm run test
+
+      - name: Production build
+        run: npm run build
+
+      # Informativo: falla solo ante vulnerabilidades críticas (las altas de la cadena `zod`
+      # requieren una migración mayor, gestionada aparte).
+      - name: Security audit (critical)
+        run: npm audit --audit-level=critical

@@ -15,18 +15,30 @@
             <header
               class="relative shrink-0 border-b border-lumia-ink/[0.06] bg-gradient-to-b from-lumia-cream/50 to-lumia-canvas px-4 pb-3 pt-4 backdrop-blur-xl sm:px-6 sm:pb-4 sm:pt-5"
             >
-              <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-lumia-gold/60 to-transparent" />
+              <div
+                class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-lumia-gold/60 to-transparent"
+              />
               <div class="flex items-start justify-between gap-3">
                 <div class="min-w-0">
-                  <p class="font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-lumia-gold/80">
+                  <p
+                    class="font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-lumia-gold/80"
+                  >
                     Mini checkout
                   </p>
-                  <h2 class="mt-0.5 flex flex-wrap items-baseline gap-2 font-display text-xl font-semibold text-lumia-ink sm:mt-1 sm:text-2xl">
+                  <h2
+                    class="mt-0.5 flex flex-wrap items-baseline gap-2 font-display text-xl font-semibold text-lumia-ink sm:mt-1 sm:text-2xl"
+                  >
                     Tu carrito
-                    <span v-if="countLabel" class="text-lg font-medium text-lumia-ink/45">({{ countLabel }})</span>
+                    <span v-if="countLabel" class="text-lg font-medium text-lumia-ink/45"
+                      >({{ countLabel }})</span
+                    >
                   </h2>
-                  <p v-if="lineItems.length" class="mt-1 line-clamp-2 text-[11px] leading-snug text-lumia-ink/50 sm:text-xs">
-                    {{ lineItems.length }} {{ lineItems.length === 1 ? 'producto' : 'productos' }} · Pago con el vendedor
+                  <p
+                    v-if="lineItems.length"
+                    class="mt-1 line-clamp-2 text-[11px] leading-snug text-lumia-ink/50 sm:text-xs"
+                  >
+                    {{ lineItems.length }} {{ lineItems.length === 1 ? 'producto' : 'productos' }} · Pago con
+                    el vendedor
                   </p>
                 </div>
                 <button
@@ -40,21 +52,33 @@
               </div>
             </header>
 
-            <div v-if="!lineItems.length" class="flex flex-1 flex-col items-center justify-center px-6 text-center">
-              <div class="flex h-16 w-16 items-center justify-center rounded-full bg-lumia-cream/80 text-2xl ring-1 ring-lumia-gold/20">
+            <div
+              v-if="!lineItems.length"
+              class="flex flex-1 flex-col items-center justify-center px-6 text-center"
+            >
+              <div
+                class="flex h-16 w-16 items-center justify-center rounded-full bg-lumia-cream/80 text-2xl ring-1 ring-lumia-gold/20"
+              >
                 🕯️
               </div>
               <p class="mt-6 font-display text-xl text-lumia-ink">Tu carrito está vacío</p>
               <p class="mt-2 max-w-xs text-sm leading-relaxed text-lumia-ink/55">
                 Explora la colección y añade tus velas favoritas.
               </p>
-              <BaseButton to="/products" variant="secondary" class="mt-8" @click="$emit('update:modelValue', false)">
+              <BaseButton
+                to="/products"
+                variant="secondary"
+                class="mt-8"
+                @click="$emit('update:modelValue', false)"
+              >
                 Explorar catálogo
               </BaseButton>
             </div>
 
             <div v-else class="flex min-h-0 flex-1 flex-col">
-              <div class="cart-drawer-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6">
+              <div
+                class="cart-drawer-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6"
+              >
                 <TransitionGroup name="cart-line" tag="ul" class="space-y-3">
                   <li
                     v-for="item in lineItems"
@@ -86,7 +110,10 @@
                             >
                               {{ item.productName }}
                             </NuxtLink>
-                            <p v-if="item.variantLabel" class="mt-1 line-clamp-2 text-[12px] font-medium text-lumia-ink/55">
+                            <p
+                              v-if="item.variantLabel"
+                              class="mt-1 line-clamp-2 text-[12px] font-medium text-lumia-ink/55"
+                            >
                               {{ item.variantLabel }}
                             </p>
                           </div>
@@ -100,8 +127,12 @@
                           </button>
                         </div>
 
-                        <div class="mt-auto flex flex-col gap-2 pt-2 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-3 sm:pt-3">
-                          <div class="flex w-fit max-w-full items-center gap-0.5 rounded-full border border-lumia-ink/[0.08] bg-lumia-cream/40 p-0.5">
+                        <div
+                          class="mt-auto flex flex-col gap-2 pt-2 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-3 sm:pt-3"
+                        >
+                          <div
+                            class="flex w-fit max-w-full items-center gap-0.5 rounded-full border border-lumia-ink/[0.08] bg-lumia-cream/40 p-0.5"
+                          >
                             <button
                               type="button"
                               class="flex h-10 w-10 items-center justify-center rounded-full text-lumia-ink/70 transition hover:bg-white active:scale-[0.94] disabled:opacity-35 sm:h-11 sm:w-11"
@@ -111,7 +142,9 @@
                             >
                               <IconMinus class="h-4 w-4 stroke-[1.35]" />
                             </button>
-                            <span class="relative min-w-[2rem] text-center font-display text-[15px] font-semibold tabular-nums text-lumia-ink">
+                            <span
+                              class="relative min-w-[2rem] text-center font-display text-[15px] font-semibold tabular-nums text-lumia-ink"
+                            >
                               <IconLoader2
                                 v-if="isQtyUpdating(item.sku)"
                                 class="mx-auto h-4 w-4 animate-spin text-lumia-ink/45"
@@ -137,11 +170,17 @@
                             >
                               {{ formatPrice(item.originalUnitPrice, item.currency) }}
                             </p>
-                            <p class="text-[10px] font-medium uppercase tracking-wide text-lumia-ink/38 sm:text-[11px]">
+                            <p
+                              class="text-[10px] font-medium uppercase tracking-wide text-lumia-ink/38 sm:text-[11px]"
+                            >
                               {{ formatPrice(item.unitPrice, item.currency) }} c/u
-                              <span v-if="item.promotionPercentOff" class="ml-1 text-lumia-gold">−{{ item.promotionPercentOff }}%</span>
+                              <span v-if="item.promotionPercentOff" class="ml-1 text-lumia-gold"
+                                >−{{ item.promotionPercentOff }}%</span
+                              >
                             </p>
-                            <p class="font-display text-base font-semibold tabular-nums text-lumia-ink sm:text-[17px]">
+                            <p
+                              class="font-display text-base font-semibold tabular-nums text-lumia-ink sm:text-[17px]"
+                            >
                               {{ formatPrice(item.unitPrice * item.quantity, item.currency) }}
                             </p>
                           </div>
@@ -165,10 +204,15 @@
                   >
                     <span class="shrink-0 font-medium text-lumia-ink/70">Desglose y envío</span>
                     <span class="flex min-w-0 items-center gap-1.5 sm:gap-2">
-                      <span class="truncate font-display text-sm font-semibold tabular-nums text-lumia-ink sm:text-base">
+                      <span
+                        class="truncate font-display text-sm font-semibold tabular-nums text-lumia-ink sm:text-base"
+                      >
                         {{ formatPrice(shippingQuote.grandTotal, currency) }}
                       </span>
-                      <IconChevronDown class="h-4 w-4 text-lumia-ink/40 transition group-open:rotate-180" stroke-width="1.35" />
+                      <IconChevronDown
+                        class="h-4 w-4 text-lumia-ink/40 transition group-open:rotate-180"
+                        stroke-width="1.35"
+                      />
                     </span>
                   </summary>
                   <div class="mt-3 space-y-3">
@@ -178,12 +222,21 @@
                       :threshold="freeShippingThreshold"
                       :remaining-label="freeShippingRemainingLabel"
                     />
-                    <div class="rounded-xl border border-amber-200/90 bg-gradient-to-br from-amber-50 to-amber-50/40 px-3 py-2.5">
+                    <div
+                      class="rounded-xl border border-amber-200/90 bg-gradient-to-br from-amber-50 to-amber-50/40 px-3 py-2.5"
+                    >
                       <div class="flex gap-2.5">
-                        <IconTruckDelivery class="mt-0.5 h-4 w-4 shrink-0 text-amber-700" stroke-width="1.35" />
+                        <IconTruckDelivery
+                          class="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+                          stroke-width="1.35"
+                        />
                         <div>
-                          <p class="text-xs font-semibold text-amber-900">{{ CART_SHIPPING_WARNING_TITLE }}</p>
-                          <p class="mt-0.5 text-[11px] leading-relaxed text-amber-800/90">{{ CART_SHIPPING_WARNING_MESSAGE }}</p>
+                          <p class="text-xs font-semibold text-amber-900">
+                            {{ CART_SHIPPING_WARNING_TITLE }}
+                          </p>
+                          <p class="mt-0.5 text-[11px] leading-relaxed text-amber-800/90">
+                            {{ CART_SHIPPING_WARNING_MESSAGE }}
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -206,12 +259,16 @@
                     :remaining-label="freeShippingRemainingLabel"
                   />
 
-                  <div class="rounded-xl border border-amber-200/90 bg-gradient-to-br from-amber-50 to-amber-50/40 px-4 py-3">
+                  <div
+                    class="rounded-xl border border-amber-200/90 bg-gradient-to-br from-amber-50 to-amber-50/40 px-4 py-3"
+                  >
                     <div class="flex gap-3">
                       <IconTruckDelivery class="mt-0.5 h-5 w-5 shrink-0 text-amber-700" stroke-width="1.35" />
                       <div>
                         <p class="text-sm font-semibold text-amber-900">{{ CART_SHIPPING_WARNING_TITLE }}</p>
-                        <p class="mt-1 text-xs leading-relaxed text-amber-800/90">{{ CART_SHIPPING_WARNING_MESSAGE }}</p>
+                        <p class="mt-1 text-xs leading-relaxed text-amber-800/90">
+                          {{ CART_SHIPPING_WARNING_MESSAGE }}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -276,7 +333,6 @@ import {
   IconX,
 } from '@tabler/icons-vue'
 import {
-  CART_SHIPPING_ROW_HINT,
   CART_SHIPPING_ROW_LABEL,
   CART_SHIPPING_WARNING_MESSAGE,
   CART_SHIPPING_WARNING_TITLE,
@@ -340,7 +396,7 @@ watch(
   () => props.modelValue,
   (open) => {
     if (open) void cart.fetchCart()
-  }
+  },
 )
 </script>
 

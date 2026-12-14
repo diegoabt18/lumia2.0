@@ -5,6 +5,37 @@ const googleFontsUrl =
 
 const isProd = process.env.NODE_ENV === 'production'
 
+/**
+ * Cabeceras de seguridad (solo producción: una CSP estricta rompería HMR/devtools en dev).
+ * CSP permisiva en scripts ('unsafe-inline' es obligatorio porque Nuxt inyecta scripts de
+ * hidratación sin nonce), pero bloquea clickjacking, framing, base-uri y limita los orígenes
+ * de red/estilos/fuentes a los que la tienda usa realmente: Google Fonts y Cloudflare Turnstile.
+ * Si en el futuro se carga el SDK de Mercado Pago en el navegador, añadir sus dominios aquí.
+ */
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'none'",
+  "form-action 'self'",
+  "img-src 'self' data: https:",
+  "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+  "connect-src 'self' https://challenges.cloudflare.com",
+  'frame-src https://challenges.cloudflare.com',
+  'upgrade-insecure-requests',
+].join('; ')
+
+const securityHeaders = {
+  'Content-Security-Policy': contentSecurityPolicy,
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Strict-Transport-Security': 'max-age=63072000; includeSubDomains',
+}
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2026-07-28',
@@ -19,7 +50,14 @@ export default defineNuxtConfig({
     },
   },
 
-  modules: ['nitro-cloudflare-dev', '@pinia/nuxt', '@vueuse/nuxt'],
+  modules: ['nitro-cloudflare-dev', '@pinia/nuxt', '@vueuse/nuxt', '@nuxt/eslint'],
+
+  eslint: {
+    config: {
+      // Prettier gestiona el formato; ESLint solo reglas de calidad (sin solapamiento).
+      stylistic: false,
+    },
+  },
 
   css: ['~/assets/css/main.css'],
 
@@ -82,6 +120,7 @@ export default defineNuxtConfig({
       // SWR solo en prod: en dev la caché en disco se corrompe con HMR → "Malformed data read from cache"
       ...(isProd
         ? {
+            '/**': { headers: securityHeaders },
             '/': { swr: 120 },
             '/api/categories': { swr: 900 },
             '/api/products': { swr: 120 },
@@ -140,6 +179,11 @@ export default defineNuxtConfig({
        * `nested`: subcarpeta `gallery/`.
        */
       productImageGalleryLayout: 'flat' as 'flat' | 'nested',
+      /**
+       * URL del manifiesto de imágenes del CDN (opt-in). Vacío = desactivado (se sondea).
+       * Ej.: `{imageCdnUrl}/manifest.json`. Ver scripts/generate-image-manifest.mjs.
+       */
+      imageManifestUrl: '',
       /** Mercado Pago Public Key para inicializar el SDK del navegador. */
       mpPublicKey: '',
       /** Cloudflare Turnstile site key. */

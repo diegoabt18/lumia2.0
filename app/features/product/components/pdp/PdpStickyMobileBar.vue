@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{
+defineProps<{
   visible: boolean
   thumbSrc: string
   title: string
@@ -40,7 +40,13 @@ onBeforeUnmount(() => {
         class="fixed inset-x-0 bottom-0 z-40 border-t border-lumia-ink/10 bg-lumia-canvas/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_32px_rgba(43,43,43,0.08)] backdrop-blur-xl lg:hidden"
       >
         <div class="mx-auto flex max-w-lg items-center gap-3">
-          <ProductShopImage :src="thumbSrc" :alt="title" class="h-14 w-11 shrink-0 rounded-lg object-cover" sizes="56px" loading="lazy" />
+          <ProductShopImage
+            :src="thumbSrc"
+            :alt="title"
+            class="h-14 w-11 shrink-0 rounded-lg object-cover"
+            sizes="56px"
+            loading="lazy"
+          />
           <div class="min-w-0 flex-1">
             <p class="truncate font-display text-sm font-medium text-lumia-ink">{{ title }}</p>
             <p class="truncate text-xs text-lumia-ink/50">{{ variantLabel }}</p>
@@ -53,7 +59,10 @@ onBeforeUnmount(() => {
               :disabled="addDisabled || addPending || buyPending"
               @click="emit('add-cart')"
             >
-              <span v-if="addPending" class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-lumia-cream border-t-transparent" />
+              <span
+                v-if="addPending"
+                class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-lumia-cream border-t-transparent"
+              />
               <span v-else-if="addLabel">{{ addLabel }}</span>
               <span v-else>Añadir</span>
             </button>
@@ -63,7 +72,10 @@ onBeforeUnmount(() => {
               :disabled="addDisabled || addPending || buyPending"
               @click="emit('buy-now')"
             >
-              <span v-if="buyPending" class="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-lumia-ink border-t-transparent" />
+              <span
+                v-if="buyPending"
+                class="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-lumia-ink border-t-transparent"
+              />
               <span v-else>Comprar</span>
             </button>
           </div>

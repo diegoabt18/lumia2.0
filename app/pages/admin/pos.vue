@@ -1,7 +1,9 @@
 <template>
   <div>
     <!-- Encabezado del POS -->
-    <header class="mb-6 rounded-2xl border border-lumia-ink/8 bg-gradient-to-r from-lumia-black to-lumia-gray/80 p-4 shadow-lg sm:p-6">
+    <header
+      class="mb-6 rounded-2xl border border-lumia-ink/8 bg-gradient-to-r from-lumia-black to-lumia-gray/80 p-4 shadow-lg sm:p-6"
+    >
       <h1 class="font-display text-xl font-bold text-white md:text-2xl">Punto de Venta</h1>
       <p class="mt-1 text-sm text-lumia-gray/80">Sistema POS para procesamiento de ventas</p>
     </header>
@@ -14,7 +16,10 @@
           <!-- Barra de búsqueda: los productos solo aparecen tras buscar explícitamente -->
           <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div class="relative min-w-0 flex-1">
-              <IconSearch class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-lumia-ink/35" stroke-width="1.5" />
+              <IconSearch
+                class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-lumia-ink/35"
+                stroke-width="1.5"
+              />
               <input
                 v-model="productSearchInput"
                 type="search"
@@ -70,7 +75,12 @@
           </div>
 
           <!-- Carga: filas esqueleto con la misma estructura de la tabla -->
-          <div v-if="productsLoading" class="mt-4 divide-y divide-lumia-ink/8 rounded-xl border border-lumia-ink/8" role="status" aria-label="Buscando productos">
+          <div
+            v-if="productsLoading"
+            class="mt-4 divide-y divide-lumia-ink/8 rounded-xl border border-lumia-ink/8"
+            role="status"
+            aria-label="Buscando productos"
+          >
             <div v-for="n in 6" :key="n" class="flex h-16 items-center gap-3 px-3 animate-pulse">
               <div class="h-11 w-11 shrink-0 rounded-lg bg-lumia-ink/8" />
               <div class="flex-1 space-y-2">
@@ -85,23 +95,45 @@
           </div>
 
           <!-- Error con reintento -->
-          <div v-else-if="productsError" class="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700" role="alert">
+          <div
+            v-else-if="productsError"
+            class="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700"
+            role="alert"
+          >
             <p>{{ productsError }}</p>
-            <button type="button" class="mt-2 font-medium underline" @click="runProductSearch(productPage)">Reintentar</button>
+            <button type="button" class="mt-2 font-medium underline" @click="runProductSearch(productPage)">
+              Reintentar
+            </button>
           </div>
 
           <!-- Estado inicial: sin catálogo ni búsqueda automática -->
-          <div v-else-if="!hasSearched" class="mt-4 flex flex-col items-center rounded-xl border border-dashed border-lumia-ink/15 px-6 py-12 text-center">
+          <div
+            v-else-if="!hasSearched"
+            class="mt-4 flex flex-col items-center rounded-xl border border-dashed border-lumia-ink/15 px-6 py-12 text-center"
+          >
             <IconPackage class="h-10 w-10 text-lumia-ink/25" stroke-width="1.25" />
             <p class="mt-3 font-display text-base text-lumia-ink">Busca un producto para comenzar</p>
-            <p class="mt-1 text-sm text-lumia-ink/55">Escribe el nombre, SKU o código de barras y presiona Enter.</p>
+            <p class="mt-1 text-sm text-lumia-ink/55">
+              Escribe el nombre, SKU o código de barras y presiona Enter.
+            </p>
           </div>
 
           <!-- Sin coincidencias -->
-          <div v-else-if="!productResults.length" class="mt-4 flex flex-col items-center rounded-xl border border-lumia-ink/10 bg-lumia-cream/20 px-6 py-10 text-center">
+          <div
+            v-else-if="!productResults.length"
+            class="mt-4 flex flex-col items-center rounded-xl border border-lumia-ink/10 bg-lumia-cream/20 px-6 py-10 text-center"
+          >
             <p class="font-medium text-lumia-ink">No encontramos productos con esa búsqueda.</p>
-            <p class="mt-1 text-sm text-lumia-ink/55">Revisa el nombre, SKU o código, o limpia la búsqueda.</p>
-            <button type="button" class="mt-3 text-sm font-medium text-lumia-ink underline" @click="clearProductSearch">Limpiar búsqueda</button>
+            <p class="mt-1 text-sm text-lumia-ink/55">
+              Revisa el nombre, SKU o código, o limpia la búsqueda.
+            </p>
+            <button
+              type="button"
+              class="mt-3 text-sm font-medium text-lumia-ink underline"
+              @click="clearProductSearch"
+            >
+              Limpiar búsqueda
+            </button>
           </div>
 
           <!-- Resultados -->
@@ -111,7 +143,9 @@
             </p>
             <div class="mt-2 overflow-x-auto rounded-xl border border-lumia-ink/8">
               <table class="w-full min-w-[640px] text-sm">
-                <thead class="bg-lumia-cream/30 text-left text-[11px] font-semibold uppercase tracking-wide text-lumia-ink/50">
+                <thead
+                  class="bg-lumia-cream/30 text-left text-[11px] font-semibold uppercase tracking-wide text-lumia-ink/50"
+                >
                   <tr>
                     <th class="w-[60px] px-3 py-2"><span class="sr-only">Imagen</span></th>
                     <th class="px-3 py-2">Producto</th>
@@ -128,10 +162,17 @@
                     class="h-16 transition-colors duration-150 hover:bg-lumia-cream/25"
                   >
                     <td class="px-3">
-                      <ProductThumbnail :slug="product.slug" :image-path="product.imagePath" :alt="product.name" :size="44" />
+                      <ProductThumbnail
+                        :slug="product.slug"
+                        :image-path="product.imagePath"
+                        :alt="product.name"
+                        :size="44"
+                      />
                     </td>
                     <td class="min-w-0 px-3">
-                      <p class="truncate font-medium text-lumia-ink" :title="product.name">{{ product.name }}</p>
+                      <p class="truncate font-medium text-lumia-ink" :title="product.name">
+                        {{ product.name }}
+                      </p>
                       <select
                         v-if="product.variants.length > 1"
                         class="lumia-field-input mt-1 h-7 w-full max-w-[220px] px-2 py-0 text-xs"
@@ -141,24 +182,42 @@
                         @change="selectVariant(product, ($event.target as HTMLSelectElement).value)"
                       >
                         <option value="" disabled>Elegir presentación</option>
-                        <option v-for="variant in product.variants" :key="variant.sku" :value="variant.sku" :disabled="!isSellable(variant)">
+                        <option
+                          v-for="variant in product.variants"
+                          :key="variant.sku"
+                          :value="variant.sku"
+                          :disabled="!isSellable(variant)"
+                        >
                           {{ variant.label }}{{ isSellable(variant) ? '' : ' (agotado)' }}
                         </option>
                       </select>
-                      <p v-else-if="productVariant(product)" class="truncate text-xs text-lumia-ink/55">{{ productVariant(product)!.label }}</p>
+                      <p v-else-if="productVariant(product)" class="truncate text-xs text-lumia-ink/55">
+                        {{ productVariant(product)!.label }}
+                      </p>
                       <p v-else class="text-xs text-lumia-ink/50">Sin presentación a la venta</p>
                     </td>
                     <td class="hidden px-3 md:table-cell">
                       <template v-if="productVariant(product)">
                         <p class="font-mono text-xs text-lumia-ink/70">{{ productVariant(product)!.sku }}</p>
-                        <p v-if="productVariant(product)!.barcode" class="font-mono text-[11px] text-lumia-ink/45">{{ productVariant(product)!.barcode }}</p>
+                        <p
+                          v-if="productVariant(product)!.barcode"
+                          class="font-mono text-[11px] text-lumia-ink/45"
+                        >
+                          {{ productVariant(product)!.barcode }}
+                        </p>
                       </template>
                       <p v-else class="text-xs text-lumia-ink/35">—</p>
                     </td>
                     <td class="px-3">
                       <template v-if="productVariant(product)">
-                        <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium" :class="stockClass(productVariant(product)!)">
-                          <span class="h-1.5 w-1.5 rounded-full" :class="stockDotClass(productVariant(product)!)" />
+                        <span
+                          class="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium"
+                          :class="stockClass(productVariant(product)!)"
+                        >
+                          <span
+                            class="h-1.5 w-1.5 rounded-full"
+                            :class="stockDotClass(productVariant(product)!)"
+                          />
                           {{ stockText(productVariant(product)!) }}
                         </span>
                       </template>
@@ -173,7 +232,12 @@
                           v-if="productVariant(product)!.originalPrice !== productVariant(product)!.price"
                           class="text-[11px] tabular-nums text-lumia-ink/40 line-through"
                         >
-                          {{ formatPrice(productVariant(product)!.originalPrice, productVariant(product)!.currency) }}
+                          {{
+                            formatPrice(
+                              productVariant(product)!.originalPrice,
+                              productVariant(product)!.currency,
+                            )
+                          }}
                         </p>
                       </template>
                       <span v-else class="text-xs text-lumia-ink/35">—</span>
@@ -223,8 +287,18 @@
           <section class="flex-1">
             <div class="mb-3 flex items-center justify-between">
               <h3 class="text-sm font-semibold uppercase tracking-wide text-lumia-gray/60">
-                <svg class="mr-1.5 inline-block h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                <svg
+                  class="mr-1.5 inline-block h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                  />
                 </svg>
                 Items seleccionados
               </h3>
@@ -233,13 +307,14 @@
 
             <!-- Lista de items en el carrito -->
             <div v-if="cart.length" class="divide-y divide-lumia-ink/8 rounded-xl bg-lumia-gray/30 p-3">
-              <div v-for="line in cart" :key="line.sku" class="group flex items-center gap-3 py-2.5 hover:bg-lumia-cream/30 transition-colors duration-150">
+              <div
+                v-for="line in cart"
+                :key="line.sku"
+                class="group flex items-center gap-3 py-2.5 hover:bg-lumia-cream/30 transition-colors duration-150"
+              >
                 <!-- Nombre del producto -->
                 <div class="min-w-0 flex-1">
-                  <p 
-                    class="truncate font-medium text-sm text-lumia-ink"
-                    :title="line.name"
-                  >
+                  <p class="truncate font-medium text-sm text-lumia-ink" :title="line.name">
                     {{ line.name }}
                   </p>
                   <p v-if="line.variantLabel" class="truncate text-xs text-lumia-ink/50">
@@ -255,10 +330,12 @@
                   <button
                     type="button"
                     class="flex h-7 w-7 items-center justify-center rounded-lg border border-lumia-ink/12 text-lumia-ink/70 transition-all duration-150 active:scale-95 hover:border-lumia-ink/30 hover:bg-lumia-gray/50 focus:outline-none focus:ring-2 focus:ring-lumia-primary/20"
-                    @click="decrement(line.sku)"
                     :aria-label="`Reducir cantidad de ${line.name}`"
-                  >−</button>
-                  <span 
+                    @click="decrement(line.sku)"
+                  >
+                    −
+                  </button>
+                  <span
                     class="min-w-[1.5rem] text-center text-sm font-medium text-lumia-ink"
                     :class="{ 'font-bold': line.quantity === 1 }"
                   >
@@ -267,9 +344,11 @@
                   <button
                     type="button"
                     class="flex h-7 w-7 items-center justify-center rounded-lg border border-lumia-ink/12 text-lumia-ink/70 transition-all duration-150 active:scale-95 hover:border-lumia-ink/30 hover:bg-lumia-gray/50 focus:outline-none focus:ring-2 focus:ring-lumia-primary/20"
-                    @click="increment(line.sku)"
                     :aria-label="`Aumentar cantidad de ${line.name}`"
-                  >+</button>
+                    @click="increment(line.sku)"
+                  >
+                    +
+                  </button>
                 </div>
 
                 <!-- Subtotal -->
@@ -281,19 +360,26 @@
                 <button
                   type="button"
                   class="rounded-lg p-1.5 text-rose-500 opacity-0 transition-all duration-150 hover:bg-rose-50 group-hover:opacity-100 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-rose-300"
-                  @click="removeLine(line.sku)"
                   :aria-label="`Eliminar ${line.name} del carrito`"
-                >✕</button>
+                  @click="removeLine(line.sku)"
+                >
+                  ✕
+                </button>
               </div>
             </div>
 
             <!-- Estado vacío -->
-            <p v-else class="flex h-24 items-center justify-center rounded-xl border-2 border-dashed border-lumia-gray/20 bg-lumia-gray/5 text-sm text-lumia-gray/50">
+            <p
+              v-else
+              class="flex h-24 items-center justify-center rounded-xl border-2 border-dashed border-lumia-gray/20 bg-lumia-gray/5 text-sm text-lumia-gray/50"
+            >
               {{ cart.length === 0 ? 'Agrega productos para iniciar la venta' : 'Carrito vacío' }}
             </p>
 
             <!-- Totales -->
-            <div class="mt-4 rounded-xl border border-lumia-ink/8 bg-gradient-to-br from-white to-lumia-gray/20 p-3">
+            <div
+              class="mt-4 rounded-xl border border-lumia-ink/8 bg-gradient-to-br from-white to-lumia-gray/20 p-3"
+            >
               <div class="space-y-1.5 text-xs">
                 <div class="flex justify-between">
                   <span class="text-lumia-gray/60">Subtotal</span>
@@ -316,7 +402,9 @@
                 <p v-if="discountError" class="text-right text-xs text-rose-600">{{ discountError }}</p>
                 <div class="flex justify-between border-t border-lumia-ink/8 pt-2">
                   <span class="font-bold text-base text-lumia-ink">Total</span>
-                  <span class="text-xl font-extrabold tracking-tight text-lumia-primary">{{ formatPrice(total, currency) }}</span>
+                  <span class="text-xl font-extrabold tracking-tight text-lumia-primary">{{
+                    formatPrice(total, currency)
+                  }}</span>
                 </div>
               </div>
             </div>
@@ -329,21 +417,48 @@
               <button
                 type="button"
                 class="rounded-full px-3 py-1.5 text-xs font-medium transition"
-                :class="customerMode === 'walk_in' ? 'bg-lumia-ink text-lumia-cream' : 'bg-lumia-cream/50 text-lumia-ink/70'"
+                :class="
+                  customerMode === 'walk_in'
+                    ? 'bg-lumia-ink text-lumia-cream'
+                    : 'bg-lumia-cream/50 text-lumia-ink/70'
+                "
                 @click="customerMode = 'walk_in'"
-              >Consumidor final</button>
+              >
+                Consumidor final
+              </button>
               <button
                 type="button"
                 class="rounded-full px-3 py-1.5 text-xs font-medium transition"
-                :class="customerMode === 'existing' ? 'bg-lumia-ink text-lumia-cream' : 'bg-lumia-cream/50 text-lumia-ink/70'"
+                :class="
+                  customerMode === 'existing'
+                    ? 'bg-lumia-ink text-lumia-cream'
+                    : 'bg-lumia-cream/50 text-lumia-ink/70'
+                "
                 @click="customerMode = 'existing'"
-              >Cliente existente</button>
+              >
+                Cliente existente
+              </button>
             </div>
 
             <div v-if="customerMode === 'walk_in'" class="mt-3 grid gap-2">
-              <input v-model="walkInName" type="text" placeholder="Nombre (opcional)" class="lumia-field-input" />
-              <input v-model="walkInPhone" type="text" placeholder="Teléfono (opcional)" class="lumia-field-input" />
-              <input v-model="walkInEmail" type="email" placeholder="Email (opcional)" class="lumia-field-input" />
+              <input
+                v-model="walkInName"
+                type="text"
+                placeholder="Nombre (opcional)"
+                class="lumia-field-input"
+              />
+              <input
+                v-model="walkInPhone"
+                type="text"
+                placeholder="Teléfono (opcional)"
+                class="lumia-field-input"
+              />
+              <input
+                v-model="walkInEmail"
+                type="email"
+                placeholder="Email (opcional)"
+                class="lumia-field-input"
+              />
             </div>
 
             <div v-else class="mt-3 space-y-2">
@@ -355,11 +470,14 @@
                   class="lumia-field-input flex-1"
                   @keyup.enter="searchCustomers"
                 />
-                <BaseButton variant="secondary" @click="searchCustomers" :disabled="customersLoading">
+                <BaseButton variant="secondary" :disabled="customersLoading" @click="searchCustomers">
                   {{ customersLoading ? '…' : 'Buscar' }}
                 </BaseButton>
               </div>
-              <ul v-if="customerResults.length" class="max-h-40 overflow-y-auto rounded-lg border border-lumia-ink/8">
+              <ul
+                v-if="customerResults.length"
+                class="max-h-40 overflow-y-auto rounded-lg border border-lumia-ink/8"
+              >
                 <li
                   v-for="c in customerResults"
                   :key="c.id"
@@ -368,7 +486,11 @@
                   @click="selectedCustomer = c"
                 >
                   <span class="font-medium text-lumia-ink">{{ c.name }}</span>
-                  <span v-if="c.source === 'counter'" class="ml-2 rounded bg-lumia-cream px-1.5 py-0.5 text-[10px] font-medium uppercase text-lumia-ink/60">Mostrador</span>
+                  <span
+                    v-if="c.source === 'counter'"
+                    class="ml-2 rounded bg-lumia-cream px-1.5 py-0.5 text-[10px] font-medium uppercase text-lumia-ink/60"
+                    >Mostrador</span
+                  >
                   <span v-if="c.email" class="ml-2 text-xs text-lumia-ink/50">{{ c.email }}</span>
                   <span v-if="c.phone" class="ml-2 text-xs text-lumia-ink/50">· {{ c.phone }}</span>
                 </li>
@@ -377,9 +499,12 @@
                 v-else-if="customerSearchDone && !customersLoading"
                 class="rounded-lg bg-lumia-gray/50 px-3 py-2 text-xs text-lumia-ink/60"
               >
-                No se encontraron clientes con "{{ customerSearchDone }}". Revisa el término o usa Consumidor final.
+                No se encontraron clientes con "{{ customerSearchDone }}". Revisa el término o usa Consumidor
+                final.
               </p>
-              <p v-if="customersLoading" class="text-xs text-lumia-ink/50" role="status">Buscando clientes…</p>
+              <p v-if="customersLoading" class="text-xs text-lumia-ink/50" role="status">
+                Buscando clientes…
+              </p>
               <p v-if="selectedCustomer" class="text-xs text-lumia-ink/60">
                 Seleccionado: <span class="font-medium">{{ selectedCustomer.name }}</span>
               </p>
@@ -395,7 +520,11 @@
                 :key="method.methodId"
                 type="button"
                 class="rounded-xl border px-3 py-2 text-left text-sm transition"
-                :class="paymentMethod === method.methodId ? 'border-lumia-gold bg-lumia-gold/5' : 'border-lumia-ink/8 bg-white hover:border-lumia-gold/40'"
+                :class="
+                  paymentMethod === method.methodId
+                    ? 'border-lumia-gold bg-lumia-gold/5'
+                    : 'border-lumia-ink/8 bg-white hover:border-lumia-gold/40'
+                "
                 @click="selectPaymentMethod(method.methodId)"
               >
                 <p class="font-medium text-lumia-ink">{{ method.displayName }}</p>
@@ -403,13 +532,22 @@
               </button>
             </div>
 
-            <p v-if="!paymentMethods.length" class="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
-              No hay métodos de pago habilitados para ventas presenciales. Revísalos en la configuración de la tienda.
+            <p
+              v-if="!paymentMethods.length"
+              class="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800"
+            >
+              No hay métodos de pago habilitados para ventas presenciales. Revísalos en la configuración de la
+              tienda.
             </p>
 
             <!-- Efectivo -->
-            <div v-if="paymentMethod === 'cash'" class="mt-3 rounded-xl border border-lumia-ink/8 bg-lumia-cream/30 p-3">
-              <label class="text-xs font-semibold uppercase tracking-wide text-lumia-ink/45">Importe recibido</label>
+            <div
+              v-if="paymentMethod === 'cash'"
+              class="mt-3 rounded-xl border border-lumia-ink/8 bg-lumia-cream/30 p-3"
+            >
+              <label class="text-xs font-semibold uppercase tracking-wide text-lumia-ink/45"
+                >Importe recibido</label
+              >
               <input
                 v-model.number="cashReceived"
                 type="number"
@@ -435,28 +573,45 @@
             </div>
 
             <!-- Transferencia -->
-            <div v-if="paymentMethod === 'bank_transfer'" class="mt-3 rounded-xl border border-lumia-ink/8 bg-lumia-cream/30 p-3">
+            <div
+              v-if="paymentMethod === 'bank_transfer'"
+              class="mt-3 rounded-xl border border-lumia-ink/8 bg-lumia-cream/30 p-3"
+            >
               <p class="text-xs font-semibold uppercase tracking-wide text-lumia-ink/45">Datos bancarios</p>
               <template v-if="bankTransferDetails">
                 <p class="mt-1 text-sm text-lumia-ink">{{ bankTransferDetails.bankName }}</p>
                 <p class="text-sm text-lumia-ink/70">Cuenta: {{ bankTransferDetails.accountNumber }}</p>
                 <p class="text-sm text-lumia-ink/70">Titular: {{ bankTransferDetails.accountHolder }}</p>
-                <p v-if="bankTransferDetails.taxId" class="text-sm text-lumia-ink/70">NIT / ID: {{ bankTransferDetails.taxId }}</p>
-                <p v-if="bankTransferDetails.instructions" class="mt-2 text-xs text-lumia-ink/60">{{ bankTransferDetails.instructions }}</p>
+                <p v-if="bankTransferDetails.taxId" class="text-sm text-lumia-ink/70">
+                  NIT / ID: {{ bankTransferDetails.taxId }}
+                </p>
+                <p v-if="bankTransferDetails.instructions" class="mt-2 text-xs text-lumia-ink/60">
+                  {{ bankTransferDetails.instructions }}
+                </p>
               </template>
               <p v-else class="mt-1 text-sm text-amber-700">
                 No hay datos bancarios configurados. Configúralos en ajustes de métodos de pago de la tienda.
               </p>
-              <label class="mt-3 block text-xs font-semibold uppercase tracking-wide text-lumia-ink/45">Referencia / comprobante</label>
-              <input v-model="transferReference" type="text" class="lumia-field-input mt-1" placeholder="Número de comprobante" />
+              <label class="mt-3 block text-xs font-semibold uppercase tracking-wide text-lumia-ink/45"
+                >Referencia / comprobante</label
+              >
+              <input
+                v-model="transferReference"
+                type="text"
+                class="lumia-field-input mt-1"
+                placeholder="Número de comprobante"
+              />
               <p class="mt-2 text-xs text-lumia-ink/50">
-                Seleccionar transferencia no marca la venta como pagada. Quedará pendiente hasta que verifiques el ingreso.
+                Seleccionar transferencia no marca la venta como pagada. Quedará pendiente hasta que
+                verifiques el ingreso.
               </p>
             </div>
 
             <!-- Estado del pago (separado del método) -->
             <div class="mt-3">
-              <label class="text-xs font-semibold uppercase tracking-wide text-lumia-ink/45">Estado del pago</label>
+              <label class="text-xs font-semibold uppercase tracking-wide text-lumia-ink/45"
+                >Estado del pago</label
+              >
               <select
                 v-model="paymentState"
                 class="lumia-field-input mt-1"
@@ -473,15 +628,23 @@
 
           <!-- Notas -->
           <div class="mt-4 border-t border-lumia-ink/8 pt-4">
-            <label class="text-xs font-semibold uppercase tracking-wide text-lumia-ink/45">Notas (opcional)</label>
+            <label class="text-xs font-semibold uppercase tracking-wide text-lumia-ink/45"
+              >Notas (opcional)</label
+            >
             <textarea v-model="notes" rows="2" class="lumia-field-input mt-1 resize-y" />
           </div>
 
-          <p v-if="submitError" class="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+          <p
+            v-if="submitError"
+            class="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700"
+          >
             {{ submitError }}
           </p>
 
-          <p v-if="hasMixedCurrency" class="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+          <p
+            v-if="hasMixedCurrency"
+            class="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800"
+          >
             La venta tiene productos en distintas monedas. Separa los productos en ventas diferentes.
           </p>
 
@@ -495,17 +658,24 @@
         </div>
 
         <!-- Resultado -->
-        <div v-if="lastSale" class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 shadow-soft sm:p-6">
+        <div
+          v-if="lastSale"
+          class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 shadow-soft sm:p-6"
+        >
           <h3 class="font-display text-lg text-lumia-ink">Venta registrada</h3>
           <p class="mt-1 text-sm text-lumia-ink/70">
             Comprobante: <span class="font-medium">{{ lastSale.order.receiptNumber }}</span>
           </p>
           <p class="text-sm text-lumia-ink/70">
-            Total: <span class="font-medium">{{ formatPrice(lastSale.order.total, lastSale.order.currency) }}</span>
+            Total:
+            <span class="font-medium">{{ formatPrice(lastSale.order.total, lastSale.order.currency) }}</span>
           </p>
           <p class="text-sm text-lumia-ink/70">
             Saldo pendiente:
-            <span class="font-medium" :class="balanceOf(lastSale.order) > 0 ? 'text-amber-700' : 'text-emerald-700'">
+            <span
+              class="font-medium"
+              :class="balanceOf(lastSale.order) > 0 ? 'text-amber-700' : 'text-emerald-700'"
+            >
               {{ formatPrice(balanceOf(lastSale.order), lastSale.order.currency) }}
             </span>
           </p>
@@ -516,9 +686,15 @@
             Estado: <span class="font-medium">{{ statusLabel(lastSale.order.paymentStatus) }}</span>
           </p>
           <p v-if="lastSale.order.cashReceived != null" class="text-sm text-lumia-ink/70">
-            Recibido: <span class="font-medium">{{ formatPrice(lastSale.order.cashReceived, lastSale.order.currency) }}</span>
+            Recibido:
+            <span class="font-medium">{{
+              formatPrice(lastSale.order.cashReceived, lastSale.order.currency)
+            }}</span>
             <span v-if="lastSale.order.changeGiven != null">
-              · Cambio: <span class="font-medium">{{ formatPrice(lastSale.order.changeGiven, lastSale.order.currency) }}</span>
+              · Cambio:
+              <span class="font-medium">{{
+                formatPrice(lastSale.order.changeGiven, lastSale.order.currency)
+              }}</span>
             </span>
           </p>
           <p v-if="lastSale.order.transferReference" class="text-sm text-lumia-ink/70">
@@ -531,7 +707,10 @@
             </span>
           </p>
 
-          <div v-if="lastSale.order.paymentEvents?.length" class="mt-3 rounded-xl border border-emerald-200/80 bg-white/70 p-3">
+          <div
+            v-if="lastSale.order.paymentEvents?.length"
+            class="mt-3 rounded-xl border border-emerald-200/80 bg-white/70 p-3"
+          >
             <p class="text-xs font-semibold uppercase tracking-wide text-lumia-ink/45">Historial de pago</p>
             <ul class="mt-2 space-y-1.5">
               <li
@@ -560,7 +739,9 @@
             >
               <p class="text-sm font-medium text-lumia-ink">Registrar abono</p>
               <div class="mt-2 grid gap-2 sm:grid-cols-3">
-                <p class="lumia-field-input flex items-center tabular-nums">{{ formatPrice(nextDueOf(lastSale.order), lastSale.order.currency) }}</p>
+                <p class="lumia-field-input flex items-center tabular-nums">
+                  {{ formatPrice(nextDueOf(lastSale.order), lastSale.order.currency) }}
+                </p>
                 <select v-model="abonoMethod" class="lumia-field-input">
                   <option value="cash">Efectivo</option>
                   <option value="bank_transfer">Transferencia</option>
@@ -605,16 +786,26 @@
       <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-soft">
         <h3 class="font-display text-lg text-lumia-ink">Confirmar pago</h3>
         <p class="mt-1 text-sm text-lumia-ink/60">
-          Venta {{ lastSale?.order.receiptNumber }} — saldo {{ formatPrice(lastSale ? balanceOf(lastSale.order) : 0, lastSale?.order.currency ?? 'COP') }}
+          Venta {{ lastSale?.order.receiptNumber }} — saldo
+          {{ formatPrice(lastSale ? balanceOf(lastSale.order) : 0, lastSale?.order.currency ?? 'COP') }}
         </p>
         <p class="mt-1 text-xs text-lumia-ink/50">
-          Método: {{ methodLabel(lastSale?.order.paymentMethod ?? '') }}. La confirmación registra quién verificó el pago y cuándo.
+          Método: {{ methodLabel(lastSale?.order.paymentMethod ?? '') }}. La confirmación registra quién
+          verificó el pago y cuándo.
         </p>
 
         <div v-if="lastSale?.order.paymentMethod === 'cash'" class="mt-4 space-y-3">
           <div>
-            <label class="text-xs font-semibold uppercase tracking-wide text-lumia-ink/45">Importe recibido</label>
-            <input v-model.number="confirmCashReceived" type="number" min="0" step="0.01" class="lumia-field-input mt-1" />
+            <label class="text-xs font-semibold uppercase tracking-wide text-lumia-ink/45"
+              >Importe recibido</label
+            >
+            <input
+              v-model.number="confirmCashReceived"
+              type="number"
+              min="0"
+              step="0.01"
+              class="lumia-field-input mt-1"
+            />
           </div>
           <div class="flex justify-between text-sm">
             <span class="text-lumia-ink/60">Cambio</span>
@@ -635,13 +826,17 @@
             Confirma solo después de verificar que el dinero ingresó en la cuenta del establecimiento.
           </p>
           <div>
-            <label class="text-xs font-semibold uppercase tracking-wide text-lumia-ink/45">Referencia / comprobante</label>
+            <label class="text-xs font-semibold uppercase tracking-wide text-lumia-ink/45"
+              >Referencia / comprobante</label
+            >
             <input v-model="confirmTransferReference" type="text" class="lumia-field-input mt-1" />
           </div>
         </div>
 
         <div class="mt-3">
-          <label class="text-xs font-semibold uppercase tracking-wide text-lumia-ink/45">Nota (opcional)</label>
+          <label class="text-xs font-semibold uppercase tracking-wide text-lumia-ink/45"
+            >Nota (opcional)</label
+          >
           <input v-model="confirmNote" type="text" class="lumia-field-input mt-1" />
         </div>
 
@@ -691,7 +886,6 @@ const bankTransferDetails = ref<PosBankTransferDetails | null>(null)
 const paymentMethod = ref('cash')
 const paymentState = ref<PosPaymentStatus>('pending_manual')
 
-
 const cart = ref<PosCartItem[]>([])
 
 const discountAmount = ref(0)
@@ -738,7 +932,12 @@ function balanceOf(order: { total: number; paymentStatus: string; balanceDue?: n
 }
 
 /** Importe exacto que se cobra ahora: el anticipo pendiente, o el saldo completo si el anticipo ya está pagado. */
-function nextDueOf(order: { total: number; paymentStatus: string; balanceDue?: number; nextPaymentRequired?: number }): number {
+function nextDueOf(order: {
+  total: number
+  paymentStatus: string
+  balanceDue?: number
+  nextPaymentRequired?: number
+}): number {
   if (typeof order.nextPaymentRequired === 'number') return order.nextPaymentRequired
   return balanceOf(order)
 }
@@ -778,8 +977,8 @@ onMounted(async () => {
   }
 })
 
-const selectedMethod = computed(() =>
-  paymentMethods.value.find((method) => method.methodId === paymentMethod.value) ?? null,
+const selectedMethod = computed(
+  () => paymentMethods.value.find((method) => method.methodId === paymentMethod.value) ?? null,
 )
 const selectedMethodSupportsPaid = computed(() => selectedMethod.value?.supportsPaid ?? false)
 
@@ -853,8 +1052,14 @@ const productTotalPages = ref(1)
 let productRequestSeq = 0
 
 // ---------- Filtros de jerarquía (categoría → subcategoría) ----------
-interface PosCategoryOption { slug: string; name: string }
-interface PosSubcategoryOption { slug: string; name: string }
+interface PosCategoryOption {
+  slug: string
+  name: string
+}
+interface PosSubcategoryOption {
+  slug: string
+  name: string
+}
 const posCategorySlug = ref('')
 const posSubcategorySlug = ref('')
 const posCategories = ref<PosCategoryOption[]>([])
@@ -1059,10 +1264,6 @@ function productVariant(product: PosProduct): PosProductVariant | null {
 
 function selectVariant(product: PosProduct, sku: string) {
   selectedSkus.value = { ...selectedSkus.value, [product.id]: sku }
-}
-
-function minPrice(product: PosProduct): number {
-  return Math.min(...product.variants.map((variant) => variant.price))
 }
 
 /** Untracked variants (no inventory record) and per-order variants are sold without a stock limit. */
@@ -1303,10 +1504,12 @@ async function registerAbono() {
 
   abonoSubmitting.value = true
   try {
-    const summary = await $fetch<{ paidAmount: number; balanceDue: number; paymentStatus: string; status: string }>(
-      `/api/admin/orders/${encodeURIComponent(order.id)}/payments`,
-      { method: 'POST', body: payload },
-    )
+    const summary = await $fetch<{
+      paidAmount: number
+      balanceDue: number
+      paymentStatus: string
+      status: string
+    }>(`/api/admin/orders/${encodeURIComponent(order.id)}/payments`, { method: 'POST', body: payload })
     abonoKey = null
     lastSale.value.order = {
       ...order,

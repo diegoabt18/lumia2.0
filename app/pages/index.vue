@@ -14,6 +14,7 @@
 
 <script setup lang="ts">
 import type { Product } from '#shared/types/product'
+import { serializeJsonLd } from '#shared/seo/json-ld'
 import { useCategoryStore } from '~/features/category/stores/category'
 
 const siteOrigin = useSiteOrigin()
@@ -59,7 +60,7 @@ useHead(() => {
       { property: 'og:url', content: canonical },
     ],
     link: [{ rel: 'canonical', href: canonical }],
-    script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(jsonLd) }],
+    script: [{ type: 'application/ld+json', innerHTML: serializeJsonLd(jsonLd) }],
   }
 })
 
@@ -75,7 +76,7 @@ const { data: featuredData, pending: featuredPending } = useAsyncData(
       products: [] as Product[],
       pagination: { page: 1, limit: 6, total: 0, totalPages: 1 },
     }),
-  }
+  },
 )
 
 useAsyncData(
@@ -88,7 +89,7 @@ useAsyncData(
     if (res.categories?.length) categoryStore.hydrate(res.categories)
     return res.categories ?? []
   },
-  { lazy: true }
+  { lazy: true },
 )
 
 const featuredItems = computed((): Product[] => {

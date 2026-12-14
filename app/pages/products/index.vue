@@ -15,7 +15,10 @@
       >
         <div class="flex items-center gap-2">
           <div class="relative min-w-0 flex-1">
-            <IconSearch class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-lumia-ink/35" stroke-width="1.35" />
+            <IconSearch
+              class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-lumia-ink/35"
+              stroke-width="1.35"
+            />
             <input
               v-model="searchInput"
               type="search"
@@ -58,7 +61,9 @@
             Limpiar
           </button>
         </div>
-        <div class="-mx-1 mt-2.5 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div
+          class="-mx-1 mt-2.5 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           <button
             v-for="cat in categories"
             :key="'chip-' + cat.slug"
@@ -80,9 +85,9 @@
         <ProductFiltersSidebar
           v-model:selected-category="selectedCategoryModel"
           v-model:promo-only="promoOnlyModel"
+          v-model:selected-subcategory="selectedSubcategoryModel"
           :categories="sidebarCategories"
           :subcategories="subcategoryOptions"
-          v-model:selected-subcategory="selectedSubcategoryModel"
           :has-active-filters="hasActiveFilters"
           class="hidden lg:block lg:sticky lg:top-24 lg:w-full lg:max-w-[280px] lg:shrink-0 lg:self-start"
           @clear="clearFilters"
@@ -100,6 +105,7 @@
             <select
               v-model="sortBy"
               class="min-h-[2.75rem] rounded-xl border border-lumia-ink/10 bg-lumia-canvas px-3 text-sm text-lumia-ink"
+              aria-label="Ordenar catálogo"
             >
               <option v-for="opt in sortOptions" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
             </select>
@@ -107,7 +113,12 @@
             <p class="w-full text-xs text-lumia-ink/45 sm:order-last sm:basis-full">
               Busca por nombre, marca o descripción del producto. Pulsa «Buscar» para aplicar.
             </p>
-            <BaseButton v-if="searchApplied || hasActiveFilters" type="button" variant="ghost" @click="clearFilters">
+            <BaseButton
+              v-if="searchApplied || hasActiveFilters"
+              type="button"
+              variant="ghost"
+              @click="clearFilters"
+            >
               Limpiar
             </BaseButton>
           </div>
@@ -115,14 +126,19 @@
           <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div>
               <p class="text-xs font-semibold uppercase tracking-[0.3em] text-lumia-ink/45">Catálogo</p>
-              <h1 class="mt-2 font-display text-3xl font-medium text-lumia-ink md:text-4xl">{{ catalogTitle }}</h1>
+              <h1 class="mt-2 font-display text-3xl font-medium text-lumia-ink md:text-4xl">
+                {{ catalogTitle }}
+              </h1>
             </div>
             <p v-if="!pending && pagination" class="text-xs text-lumia-ink/40">
               {{ rangeStart }}–{{ rangeEnd }} de {{ pagination.total }} productos
             </p>
           </div>
 
-          <div v-if="pending && !displayProducts.length" class="grid grid-cols-2 gap-x-1.5 gap-y-3 sm:gap-x-6 sm:gap-y-5 lg:grid-cols-3 lg:gap-8">
+          <div
+            v-if="pending && !displayProducts.length"
+            class="grid grid-cols-2 gap-x-1.5 gap-y-3 sm:gap-x-6 sm:gap-y-5 lg:grid-cols-3 lg:gap-8"
+          >
             <div v-for="n in 6" :key="n" class="animate-pulse overflow-hidden rounded-xl bg-lumia-beige/50">
               <div class="aspect-[3/4] bg-lumia-beige" />
             </div>
@@ -134,7 +150,9 @@
           >
             <p class="font-display text-xl text-lumia-ink/70">No pudimos cargar el catálogo</p>
             <p class="mt-2 text-sm text-lumia-ink/50">Comprueba tu conexión e inténtalo de nuevo.</p>
-            <BaseButton type="button" variant="secondary" class="mt-6" @click="refresh()">Reintentar</BaseButton>
+            <BaseButton type="button" variant="secondary" class="mt-6" @click="refresh()"
+              >Reintentar</BaseButton
+            >
           </div>
 
           <div
@@ -159,9 +177,14 @@
             />
           </div>
 
-          <div v-else class="rounded-2xl border border-dashed border-lumia-ink/15 bg-lumia-cream/40 px-8 py-16 text-center">
+          <div
+            v-else
+            class="rounded-2xl border border-dashed border-lumia-ink/15 bg-lumia-cream/40 px-8 py-16 text-center"
+          >
             <p class="font-display text-xl text-lumia-ink/70">No hay productos con estos filtros</p>
-            <BaseButton type="button" variant="ghost" class="mt-6" @click="clearFilters">Quitar filtros</BaseButton>
+            <BaseButton type="button" variant="ghost" class="mt-6" @click="clearFilters"
+              >Quitar filtros</BaseButton
+            >
           </div>
 
           <div v-if="pagination && pagination.total > 0" class="mt-10 border-t border-lumia-ink/8 pt-8">
@@ -187,21 +210,40 @@
       </div>
 
       <Teleport to="body">
-        <Transition enter-active-class="transition-opacity duration-200" leave-active-class="transition-opacity duration-150" enter-from-class="opacity-0" leave-to-class="opacity-0">
-          <div v-if="filtersDrawerOpen" class="fixed inset-0 z-[70] lg:hidden" aria-modal="true" role="dialog">
+        <Transition
+          enter-active-class="transition-opacity duration-200"
+          leave-active-class="transition-opacity duration-150"
+          enter-from-class="opacity-0"
+          leave-to-class="opacity-0"
+        >
+          <div
+            v-if="filtersDrawerOpen"
+            class="fixed inset-0 z-[70] lg:hidden"
+            aria-modal="true"
+            role="dialog"
+          >
             <div class="absolute inset-0 bg-lumia-ink/45" @click="filtersDrawerOpen = false" />
-            <div class="absolute bottom-0 left-0 right-0 max-h-[90vh] overflow-y-auto rounded-t-3xl border border-lumia-ink/10 bg-lumia-canvas p-4 pb-10" @click.stop>
+            <div
+              class="absolute bottom-0 left-0 right-0 max-h-[90vh] overflow-y-auto rounded-t-3xl border border-lumia-ink/10 bg-lumia-canvas p-4 pb-10"
+              @click.stop
+            >
               <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-lumia-ink/15" aria-hidden="true" />
               <div class="mb-4 flex items-center justify-between">
                 <h2 class="font-display text-lg font-medium">Filtros</h2>
-                <button type="button" class="text-sm font-semibold text-lumia-gold" @click="filtersDrawerOpen = false">Listo</button>
+                <button
+                  type="button"
+                  class="text-sm font-semibold text-lumia-gold"
+                  @click="filtersDrawerOpen = false"
+                >
+                  Listo
+                </button>
               </div>
               <ProductFiltersSidebar
                 v-model:selected-category="selectedCategoryModel"
                 v-model:promo-only="promoOnlyModel"
+                v-model:selected-subcategory="selectedSubcategoryModel"
                 :categories="sidebarCategories"
                 :subcategories="subcategoryOptions"
-                v-model:selected-subcategory="selectedSubcategoryModel"
                 :has-active-filters="hasActiveFilters"
                 class="border-0 bg-transparent p-0 shadow-none"
                 @clear="clearFilters"
@@ -254,10 +296,12 @@ function parseSortFromQuery(raw: unknown): string {
 /** Filtros derivados de la URL — una sola fuente de verdad, sin bucles sync. */
 const page = computed(() => Math.max(1, Number(route.query.page) || 1))
 const limit = computed(() => Math.min(48, Math.max(12, Number(route.query.limit) || 12)))
-const searchApplied = computed(() => (typeof route.query.search === 'string' ? route.query.search.trim() : ''))
+const searchApplied = computed(() =>
+  typeof route.query.search === 'string' ? route.query.search.trim() : '',
+)
 const selectedCategory = computed(() => parseCategoryFromQuery(route.query.category))
 const selectedSubcategory = computed(() =>
-  typeof route.query.subcategory === 'string' ? route.query.subcategory.trim() : ''
+  typeof route.query.subcategory === 'string' ? route.query.subcategory.trim() : '',
 )
 const promoOnly = computed(() => route.query.promo === '1')
 
@@ -273,7 +317,7 @@ watch(
   (value) => {
     searchInput.value = typeof value === 'string' ? value : ''
   },
-  { immediate: true }
+  { immediate: true },
 )
 
 type CatalogQueryPatch = Partial<{
@@ -375,7 +419,8 @@ const needsServerCatalog = computed(
     Boolean(searchApplied.value) ||
     sortBy.value !== '--' ||
     Boolean(selectedCategory.value) ||
-    Boolean(selectedSubcategory.value)
+    Boolean(selectedSubcategory.value) ||
+    promoOnly.value,
 )
 
 /**
@@ -392,11 +437,11 @@ const { data: categoryCounts } = await useAsyncData(
           query: { category: cat.slug, limit: 1 },
         })
         return [cat.slug, res.pagination?.total ?? 0] as const
-      })
+      }),
     )
     return Object.fromEntries(entries) as Record<string, number>
   },
-  { default: (): Record<string, number> => ({}) }
+  { default: (): Record<string, number> => ({}) },
 )
 
 /** Categorías para la barra lateral con el conteo real. */
@@ -404,7 +449,7 @@ const sidebarCategories = computed<Category[]>(() =>
   categories.value.map((cat) => ({
     ...cat,
     productCount: categoryCounts.value[cat.slug] ?? cat.productCount,
-  }))
+  })),
 )
 
 /** Título del listado: subcategoría activa > categoría activa > todo el catálogo. */
@@ -456,7 +501,7 @@ let shownFilterKey = ''
 
 const serverFilterKey = computed(
   () =>
-    `${searchApplied.value}|${selectedCategory.value}|${selectedSubcategory.value}|${sortBy.value}|${promoOnly.value}`
+    `${searchApplied.value}|${selectedCategory.value}|${selectedSubcategory.value}|${sortBy.value}|${promoOnly.value}`,
 )
 
 async function fetchServerCatalog() {
@@ -472,9 +517,7 @@ async function fetchServerCatalog() {
   try {
     const result = await catalogQuery()
     if (generation !== serverFetchGeneration) return
-    serverCatalog.value = promoOnly.value
-      ? paginateLocal(result.products.filter(hasActivePromotion))
-      : result
+    serverCatalog.value = promoOnly.value ? paginateLocal(result.products.filter(hasActivePromotion)) : result
     shownFilterKey = filterKey
   } catch (e) {
     if (generation !== serverFetchGeneration) return
@@ -502,17 +545,37 @@ const clientCatalog = computed((): CatalogView | null => {
   return paginateLocal(list)
 })
 
-function catalogQuery() {
+async function catalogQuery() {
   const sort = sortBy.value !== '--' ? sortBy.value : undefined
-  // Con filtro de promo se trae un lote amplio y se filtra en el cliente (el backend no aplica `promo`).
-  return catalog.fetchProducts({
-    page: promoOnly.value ? 1 : page.value,
-    limit: promoOnly.value ? 100 : limit.value,
+  const base = {
     search: searchApplied.value || undefined,
     category: selectedCategory.value || undefined,
     subcategory: selectedSubcategory.value || undefined,
     sort,
-  })
+  }
+
+  if (!promoOnly.value) {
+    return catalog.fetchProducts({ ...base, page: page.value, limit: limit.value })
+  }
+
+  // El backend no aplica el filtro `promo`, así que lo filtramos en el cliente. Para no perder
+  // promociones más allá de las primeras 100, recorremos TODAS las páginas (con tope de seguridad)
+  // en lugar de traer un único lote de 100.
+  const PAGE_SIZE = 100
+  const MAX_PAGES = 20
+  const first = await catalog.fetchProducts({ ...base, page: 1, limit: PAGE_SIZE })
+  const products = [...first.products]
+  const totalPages = Math.min(first.pagination?.totalPages ?? 1, MAX_PAGES)
+  for (let p = 2; p <= totalPages; p++) {
+    const res = await catalog.fetchProducts({ ...base, page: p, limit: PAGE_SIZE })
+    products.push(...res.products)
+  }
+
+  return {
+    products,
+    source: 'api' as const,
+    pagination: { page: 1, limit: PAGE_SIZE, total: products.length, totalPages: 1 },
+  }
 }
 
 const activeCatalog = computed(() => {
@@ -534,7 +597,7 @@ function refresh() {
 }
 
 const catalogLoadFailed = computed(
-  () => Boolean(error.value) && !pending.value && !displayProducts.value.length
+  () => Boolean(error.value) && !pending.value && !displayProducts.value.length,
 )
 const catalogRetrying = computed(() => Boolean(error.value) && Boolean(displayProducts.value.length))
 
@@ -553,7 +616,7 @@ const hasActiveFilters = computed(
     Boolean(selectedCategory.value) ||
     Boolean(selectedSubcategory.value) ||
     promoOnly.value ||
-    Boolean(searchApplied.value)
+    Boolean(searchApplied.value),
 )
 
 const siteOrigin = useSiteOrigin()

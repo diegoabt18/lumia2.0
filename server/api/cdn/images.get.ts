@@ -1,7 +1,4 @@
-import {
-  discoverFixedImage,
-  discoverNumberedImages,
-} from '#shared/cdn-images/numbered-images'
+import { discoverFixedImage, discoverNumberedImages } from '#shared/cdn-images/numbered-images'
 import { resolveImageCdnUrl } from '#shared/image-cdn'
 import { setPublicCacheHeaders } from '../../utils/memory-cache'
 import { withServerTimeout } from '../../utils/server-timeout'
@@ -10,9 +7,10 @@ export default defineEventHandler(async (event) => {
   const query = getQuery(event)
   const config = useRuntimeConfig()
   const publicCfg = config.public as Record<string, unknown>
-  const cdnRoot =
-    (typeof query.base === 'string' && query.base.trim()) ||
-    resolveImageCdnUrl(typeof publicCfg.imageCdnUrl === 'string' ? publicCfg.imageCdnUrl : '')
+  // La raíz del CDN SIEMPRE se toma de la configuración del servidor. Nunca de la query del
+  // cliente: aceptar `base` del cliente permitía SSRF (el servidor emitía fetch a un host
+  // elegido por el atacante, con oráculo booleano en `res.ok`).
+  const cdnRoot = resolveImageCdnUrl(typeof publicCfg.imageCdnUrl === 'string' ? publicCfg.imageCdnUrl : '')
 
   const folder = typeof query.folder === 'string' ? query.folder.trim() : ''
   if (!folder || !/^[a-z0-9_-]+$/i.test(folder)) {

@@ -16,11 +16,9 @@
         Sin stock
       </span>
 
-      <NuxtLink
-        :to="`/products/${product.slug}`"
-        class="absolute inset-0 z-0 block"
-        :aria-label="`Ver ${product.name}`"
-      >
+      <NuxtLink :to="`/products/${product.slug}`" class="absolute inset-0 z-0 block">
+        <!-- Sin aria-label: el `alt` de la imagen nombra el enlace (coincide con el texto
+             visible → cumple WCAG 2.5.3 y evita label-content-name-mismatch). -->
         <ProductShopImage
           :src="imgSrc"
           :alt="product.name"

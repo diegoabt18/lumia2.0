@@ -7,7 +7,7 @@
     <div v-if="slides.length" class="absolute inset-0" aria-hidden="true">
       <template v-if="slides.length === 1">
         <LumiaImage
-          :src="slides[0]"
+          :src="slides[0] ?? ''"
           alt=""
           img-class="h-full w-full object-cover"
           loading="eager"
@@ -35,7 +35,9 @@
       </template>
     </div>
 
-    <div class="absolute inset-0 bg-gradient-to-r from-lumia-canvas/95 via-lumia-canvas/75 to-lumia-canvas/20" />
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-lumia-canvas/95 via-lumia-canvas/75 to-lumia-canvas/20"
+    />
 
     <div
       v-if="slides.length > 1"
@@ -58,10 +60,14 @@
       </button>
     </div>
 
-    <BaseContainer class="relative flex min-h-[62dvh] flex-col justify-end pb-12 pt-24 sm:min-h-[72dvh] sm:pb-16 sm:pt-28 md:min-h-[85vh] md:pb-24 md:pt-32">
+    <BaseContainer
+      class="relative flex min-h-[62dvh] flex-col justify-end pb-12 pt-24 sm:min-h-[72dvh] sm:pb-16 sm:pt-28 md:min-h-[85vh] md:pb-24 md:pt-32"
+    >
       <div class="max-w-2xl">
         <p class="text-xs font-semibold uppercase tracking-[0.35em] text-lumia-ink/50">Nueva temporada</p>
-        <h1 class="mt-3 font-display text-[1.75rem] font-medium leading-[1.12] text-lumia-ink sm:mt-4 sm:text-5xl md:text-6xl lg:text-7xl">
+        <h1
+          class="mt-3 font-display text-[1.75rem] font-medium leading-[1.12] text-lumia-ink sm:mt-4 sm:text-5xl md:text-6xl lg:text-7xl"
+        >
           Transforma momentos en experiencias
         </h1>
         <p class="mt-4 max-w-md text-sm leading-relaxed text-lumia-ink/70 sm:mt-6 sm:text-base md:text-lg">
@@ -86,9 +92,13 @@ const { imageCdnUrl } = useImageCdn()
 const maxSlides = Math.min(12, Math.max(1, Number(config.public.homeHeroMaxSlides) || 8))
 const intervalMs = Math.max(3000, Number(config.public.homeHeroSlideIntervalMs) || 5500)
 
-const { data: slideData } = useAsyncData('home-hero-slides', () => discoverHomeHeroSlides(imageCdnUrl, maxSlides), {
-  default: () => [] as string[],
-})
+const { data: slideData } = useAsyncData(
+  'home-hero-slides',
+  () => discoverHomeHeroSlides(imageCdnUrl, maxSlides),
+  {
+    default: () => [] as string[],
+  },
+)
 
 const slides = computed(() => slideData.value ?? [])
 
